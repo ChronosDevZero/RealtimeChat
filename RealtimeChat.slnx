@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RealtimeChat.csproj" />
+  <Project Path="RealtimeChat.Tests/RealtimeChat.Tests.csproj" />
+</Solution>

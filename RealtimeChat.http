@@ -1,0 +1,11 @@
+@RealtimeChat_HostAddress = http://localhost:5007
+
+GET {{RealtimeChat_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{RealtimeChat_HostAddress}}/api
+Accept: application/json
+
+###
