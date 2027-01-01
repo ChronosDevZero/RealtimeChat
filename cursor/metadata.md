@@ -23,5 +23,5 @@
 
 ## Links
 
-- Hub roadmap card: `cursor/projects/backlog/realtime-chat-or-dashboard.md` (portfolio workspace)
+- Hub roadmap card (finished): `cursor/projects/finished/realtime-chat-or-dashboard.md` (portfolio workspace)
 - Parent folder `projects/RealtimeChat/` is an optional hub wrapper only (no git).

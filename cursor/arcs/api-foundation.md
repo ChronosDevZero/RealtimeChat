@@ -31,4 +31,4 @@ Replace the VS template with a **RealtimeChat API shell**: no WeatherForecast sa
 
 ## Notes
 
-**Next arc (candidate):** `ChatHub`, broadcast message, integration or hub test, minimal HTML client in `wwwroot`.
+**Next arc:** delivered in [SignalR chat hub](signalr-chat-hub.md).

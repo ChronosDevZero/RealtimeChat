@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealtimeChat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 1.5rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <h1>RealtimeChat</h1>
+  <p>
+    <label>Display name <input id="user" type="text" value="Guest" maxlength="32" /></label>
+  </p>
+  <ul id="messages"></ul>
+  <p>
+    <input id="message" type="text" maxlength="500" placeholder="Message" autocomplete="off" />
+    <button type="button" id="send">Send</button>
+  </p>
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@9.0.6/dist/browser/signalr.min.js"></script>
+  <script>
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl("/hubs/chat")
+      .withAutomaticReconnect()
+      .build();
+
+    const list = document.getElementById("messages");
+
+    connection.on("ReceiveMessage", (user, message, sentAt) => {
+      const li = document.createElement("li");
+      li.textContent = `[${new Date(sentAt).toLocaleTimeString()}] ${user}: ${message}`;
+      list.appendChild(li);
+    });
+
+    document.getElementById("send").addEventListener("click", async () => {
+      const user = document.getElementById("user").value;
+      const message = document.getElementById("message").value;
+      if (!message.trim()) return;
+      await connection.invoke("SendMessage", user, message);
+      document.getElementById("message").value = "";
+    });
+
+    connection.start().catch(err => console.error(err));
+  </script>
+</body>
+</html>

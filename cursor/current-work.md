@@ -6,15 +6,21 @@
 
 ---
 
+## Hub portfolio status
+
+**Finished** (2027-01-01) — hub card in `cursor/projects/finished/realtime-chat-or-dashboard.md`.
+
+---
+
 ## Active arc
 
-_None_ — last completed: **[API foundation](arcs/api-foundation.md)** (2027-01-01)
+_None_ — last completed: **[Rate limiting](arcs/rate-limiting.md)** (2027-01-01)
 
 ---
 
 ## Active task
 
-_None_ — **next arc (candidate):** SignalR chat hub + smoke test; optional `wwwroot` client.
+_None_
 
 ---
 
